@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("db"));
 
+builder.Services.AddScoped<IPlatformRepo, PlatformRepoImpl>();
+
 builder.Services.AddControllers();
 
 var app = builder.Build();
