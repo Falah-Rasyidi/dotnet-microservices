@@ -12,10 +12,10 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["PlatformService/PlatformService.csproj","PlatformService/"]
-RUN dotnet restore "./PlatformService/PlatformService.csproj"
+COPY ["PlatformService.csproj","."]
+RUN dotnet restore "./PlatformService.csproj"
 COPY . .
-WORKDIR "/src/PlatformService"
+WORKDIR "/src/."
 RUN dotnet build "./PlatformService.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
