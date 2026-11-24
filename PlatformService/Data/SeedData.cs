@@ -14,8 +14,6 @@ namespace PlatformService.Data
                 return;
             }
 
-            Console.WriteLine("Seeding database...");
-
             context.Platform.AddRange(
                 new Platform
                 {
