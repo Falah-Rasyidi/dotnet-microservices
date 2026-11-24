@@ -10,4 +10,4 @@ spec:
     - name: platformservice
       protocol: TCP
       port: 80
-      targetPort: 8080
+      targetPort: 8080 # kubectl port-forward svc/platformnpservice-srv 8080:80
