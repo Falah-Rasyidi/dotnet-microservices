@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using PlatformService.Data;
 using PlatformService.Dtos;
 using PlatformService.Models;
+using PlatformService.SyncDataServices.Http;
 
 namespace PlatformService.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class PlatformsController(IPlatformRepo repo, IMapper mapper) : ControllerBase
+    public class PlatformsController(IPlatformRepo repo, IMapper mapper, ICommandDataClient commandDataClient) : ControllerBase
     {
         [HttpGet]
         public ActionResult<IEnumerable<PlatformReadDto>> GetPlatforms()
@@ -31,13 +32,22 @@ namespace PlatformService.Controllers
 
         // After creating the resource, return the URI where it can be found, the resource's ID, and resource itself
         [HttpPost]
-        public ActionResult<PlatformReadDto> CreatePlatform(PlatformCreateDto platformCreateDto)
+        public async Task<ActionResult<PlatformReadDto>> CreatePlatform(PlatformCreateDto platformCreateDto)
         {
             var platformModel = mapper.Map<Platform>(platformCreateDto);
             repo.CreatePlatform(platformModel);
             repo.SaveChanges();
 
             var platformRead = mapper.Map<PlatformReadDto>(platformModel);
+
+            try
+            {
+                await commandDataClient.SendPlatformToCommand(platformRead);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error sending platform: {e.Message}");
+            }
 
             return CreatedAtRoute(nameof(GetPlatformByID), new { ID = platformRead.PlatformID }, platformRead);
         }
