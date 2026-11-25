@@ -1,9 +1,12 @@
 using CommandService.Data;
 using CommandService.Profiles;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("db"));
 
 builder.Services.AddScoped<ICommandRepo, CommandRepoImpl>();
 
