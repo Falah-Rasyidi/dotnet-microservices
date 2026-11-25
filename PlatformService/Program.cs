@@ -6,7 +6,16 @@ using PlatformService.SyncDataServices.Http;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("db"));
+if (builder.Environment.IsProduction())
+{
+    Console.WriteLine("Using SQL Server database");
+    builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("PlatformsConn")));
+}
+else
+{
+    Console.WriteLine("Using in-memory database");
+    builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("db"));
+}
 
 builder.Services.AddScoped<IPlatformRepo, PlatformRepoImpl>();
 
