@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace CommandService.Data
 {
-    public class CommandRepo(AppDbContext context) : ICommandRepo
+    public class CommandRepoImpl(AppDbContext context) : ICommandRepo
     {
         public void CreateCommand(int platformID, Command command)
         {
