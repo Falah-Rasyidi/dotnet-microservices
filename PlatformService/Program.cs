@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.Profiles;
 using PlatformService.SyncDataServices.Http;
@@ -20,6 +21,8 @@ else
 builder.Services.AddScoped<IPlatformRepo, PlatformRepoImpl>();
 
 builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
+
+builder.Services.AddSingleton<IMessageBusClient, MessageBusClientImpl>();
 
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<PlatformProfile>());
 
