@@ -1,13 +1,27 @@
-﻿using PlatformService.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using PlatformService.Models;
 
 namespace PlatformService.Data
 {
     public static class SeedData
     {
-        public static void AddPlatforms(IServiceProvider service)
+        public static void AddPlatforms(IServiceProvider service, bool isProduction)
         {
             var context = service.GetRequiredService<AppDbContext>();
-            
+
+            if (isProduction)
+            {
+                Console.WriteLine("Applying migrations");
+                try
+                {
+                    context.Database.Migrate();
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"Couldn't apply migrations: {e.Message}");
+                }
+            }
+
             if (context.Platform.Any())
             {
                 Console.WriteLine("Database is already populated");

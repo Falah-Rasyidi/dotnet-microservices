@@ -33,7 +33,7 @@ using (var scope = app.Services.CreateScope())
 
     try
     {
-        SeedData.AddPlatforms(services);
+        SeedData.AddPlatforms(services, builder.Environment.IsProduction());
     }
     catch (Exception ex)
     {
