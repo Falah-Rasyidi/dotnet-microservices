@@ -17,12 +17,10 @@ namespace PlatformService.AsyncDataServices
             _channel = channel;
         }
 
-        public static async Task<MessageBusClientImpl> ConnectToRabbitMQ()
+        public static async Task<MessageBusClientImpl> ConnectToRabbitMQ(IConfiguration config)
         {
             IConnection? connection = null;
             IChannel? channel = null;
-
-            var config = new ConfigurationManager();
 
             var factory = new ConnectionFactory
             {

@@ -22,7 +22,8 @@ builder.Services.AddScoped<IPlatformRepo, PlatformRepoImpl>();
 
 builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
 
-builder.Services.AddSingleton<IMessageBusClient, MessageBusClientImpl>();
+var messageBusClient = await MessageBusClientImpl.ConnectToRabbitMQ(builder.Configuration);
+builder.Services.AddSingleton<IMessageBusClient>(messageBusClient);
 
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<PlatformProfile>());
 

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.Dtos;
 using PlatformService.Models;
@@ -9,7 +10,7 @@ namespace PlatformService.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class PlatformsController(IPlatformRepo repo, IMapper mapper, ICommandDataClient commandDataClient) : ControllerBase
+    public class PlatformsController(IPlatformRepo repo, IMapper mapper, ICommandDataClient commandDataClient, IMessageBusClient messageBusClient) : ControllerBase
     {
         [HttpGet]
         public ActionResult<IEnumerable<PlatformReadDto>> GetPlatforms()
@@ -40,6 +41,7 @@ namespace PlatformService.Controllers
 
             var platformRead = mapper.Map<PlatformReadDto>(platformModel);
 
+            // Synchronous
             try
             {
                 await commandDataClient.SendPlatformToCommand(platformRead);
@@ -47,6 +49,18 @@ namespace PlatformService.Controllers
             catch (Exception e)
             {
                 Console.WriteLine($"Error sending platform: {e.Message}");
+            }
+
+            // Asynchronous
+            try
+            {
+                var platform = mapper.Map<PlatformPublishedDto>(platformRead);
+                platform.Event = "Platform_Published";
+                messageBusClient.PublishNewPlatform(platform);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Couldn't send platform asynchronously: {e.Message}");
             }
 
             return CreatedAtRoute(nameof(GetPlatformByID), new { ID = platformRead.PlatformID }, platformRead);
