@@ -19,6 +19,11 @@ namespace CommandService.Data
             context.Platforms.Add(platform);
         }
 
+        public bool ExternalPlatformExists(int externalPlatformID)
+        {
+            return context.Platforms.Any(p => p.PlatformID == externalPlatformID);
+        }
+
         public IEnumerable<Platform> GetAllPlatforms()
         {
             return context.Platforms.ToList();
