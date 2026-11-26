@@ -1,4 +1,3 @@
-using CommandService.AsyncDataServices;
 using CommandService.Data;
 using CommandService.EventProcessing;
 using CommandService.Profiles;
@@ -12,13 +11,11 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDataba
 
 builder.Services.AddScoped<ICommandRepo, CommandRepoImpl>();
 
-builder.Services.AddControllers();
-
-builder.Services.AddHostedService<MessageBusSubscriber>();
-
 builder.Services.AddSingleton<IEventProcessor, EventProcessorImpl>();
 
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<CommandProfile>());
+
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
