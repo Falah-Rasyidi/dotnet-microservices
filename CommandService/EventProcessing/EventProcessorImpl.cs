@@ -22,6 +22,7 @@ namespace CommandService.EventProcessing
             {
                 case EventType.PlatformPublished:
                     Console.WriteLine("Received message of type 'platform published'");
+                    AddPlatform(message);
                     break;
                 default:
                     Console.WriteLine("Received message of type 'undetermined'");
