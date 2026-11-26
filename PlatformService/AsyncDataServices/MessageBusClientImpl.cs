@@ -71,7 +71,7 @@ namespace PlatformService.AsyncDataServices
             Console.WriteLine($"Send {message}");
         }
 
-        private async void Dispose()
+        public async void Dispose()
         {
             Console.WriteLine("Message bus disposed");
 
